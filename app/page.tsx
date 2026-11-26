@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 type Message = {
   role: "user" | "assistant";
@@ -21,10 +22,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const currentChat = chats.find(
-    (chat) => chat.id === activeChat
-  );
-
+  const currentChat = chats.find((chat) => chat.id === activeChat);
   const messages = currentChat?.messages || [];
 
   // Load saved chats
@@ -53,10 +51,7 @@ export default function Home() {
   // Save chats
   useEffect(() => {
     if (isLoaded) {
-      localStorage.setItem(
-        "ai-chat-history",
-        JSON.stringify(chats)
-      );
+      localStorage.setItem("ai-chat-history", JSON.stringify(chats));
     }
   }, [chats, isLoaded]);
 
@@ -104,10 +99,7 @@ export default function Home() {
       content: text.trim(),
     };
 
-    const updatedMessages = [
-      ...previousMessages,
-      userMessage,
-    ];
+    const updatedMessages = [...previousMessages, userMessage];
 
     setChats((prev) =>
       prev.map((chat) =>
@@ -141,9 +133,7 @@ export default function Home() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.error || "Something went wrong"
-        );
+        throw new Error(data.error || "Something went wrong");
       }
 
       setChats((prev) =>
@@ -263,7 +253,6 @@ export default function Home() {
 
         {/* Header */}
         <header className="border-b border-white/10 px-6 py-5 flex justify-between items-center">
-
           <div>
             <h2 className="text-lg font-semibold">
               {currentChat?.title || "AI Assistant"}
@@ -275,7 +264,6 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-3">
-
             <button
               onClick={newChat}
               disabled={loading || !isLoaded}
@@ -288,7 +276,6 @@ export default function Home() {
               <span className="w-2 h-2 bg-green-400 rounded-full"></span>
               AI Online
             </div>
-
           </div>
         </header>
 
@@ -302,7 +289,6 @@ export default function Home() {
           ) : messages.length === 0 ? (
 
             <div className="max-w-2xl mx-auto text-center mt-16 md:mt-28">
-
               <div className="text-5xl mb-5">✦</div>
 
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -314,7 +300,6 @@ export default function Home() {
               </p>
 
               <div className="grid sm:grid-cols-2 gap-3 text-left">
-
                 {[
                   "Explain artificial intelligence",
                   "Write a Python program",
@@ -330,16 +315,13 @@ export default function Home() {
                     ✨ {suggestion}
                   </button>
                 ))}
-
               </div>
             </div>
 
           ) : (
 
             <div className="max-w-3xl mx-auto space-y-6">
-
               {messages.map((message, index) => (
-
                 <div
                   key={index}
                   className={`flex gap-3 ${
@@ -348,7 +330,6 @@ export default function Home() {
                       : "justify-start"
                   }`}
                 >
-
                   {message.role === "assistant" && (
                     <div className="w-9 h-9 shrink-0 rounded-full bg-purple-600 flex items-center justify-center">
                       ✦
@@ -363,8 +344,8 @@ export default function Home() {
                     }`}
                   >
                     {message.role === "assistant" ? (
-                      <div className="break-words [&_h1]:text-xl [&_h1]:font-bold [&_h1]:mb-3 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mb-2 [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_strong]:font-bold [&_code]:bg-black/30 [&_code]:px-1 [&_code]:rounded [&_pre]:bg-black/40 [&_pre]:p-3 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_p]:mb-2 [&_a]:text-purple-300 [&_a]:underline">
-                        <ReactMarkdown>
+                      <div className="break-words overflow-x-auto [&_h1]:text-xl [&_h1]:font-bold [&_h1]:mb-3 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mb-2 [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_strong]:font-bold [&_code]:bg-black/30 [&_code]:px-1 [&_code]:rounded [&_pre]:bg-black/40 [&_pre]:p-3 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_p]:mb-2 [&_a]:text-purple-300 [&_a]:underline [&_table]:border-collapse [&_table]:w-full [&_table]:my-3 [&_th]:border [&_th]:border-white/20 [&_th]:bg-purple-600/30 [&_th]:p-2 [&_td]:border [&_td]:border-white/20 [&_td]:p-2">
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
                           {message.content}
                         </ReactMarkdown>
                       </div>
@@ -380,9 +361,7 @@ export default function Home() {
                       👤
                     </div>
                   )}
-
                 </div>
-
               ))}
 
               {loading && (
@@ -390,17 +369,13 @@ export default function Home() {
                   ✦ AI is thinking...
                 </div>
               )}
-
             </div>
           )}
-
         </div>
 
         {/* Input Area */}
         <div className="p-4 md:p-6 border-t border-white/10">
-
           <div className="max-w-3xl mx-auto">
-
             <div className="flex items-center gap-2 bg-[#191929] border border-white/10 focus-within:border-purple-500 rounded-2xl p-2">
 
               <input
@@ -424,13 +399,11 @@ export default function Home() {
               >
                 {loading ? "Thinking..." : "Send ↑"}
               </button>
-
             </div>
 
             <p className="text-center text-xs text-gray-600 mt-3">
               AI can make mistakes. Check important information.
             </p>
-
           </div>
         </div>
 
